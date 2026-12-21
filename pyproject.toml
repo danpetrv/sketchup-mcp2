@@ -42,6 +42,7 @@ Upstream = "https://github.com/mhyrr/sketchup-mcp"
 
 [project.scripts]
 sketchup-mcp2 = "sketchup_mcp.server:main"
+sketchup-interiors = "sketchup_mcp.interior:main"
 
 [build-system]
 requires = ["setuptools>=77.0"]
@@ -53,3 +54,6 @@ package-dir = {"" = "src"}
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 testpaths = ["tests"]
+
+[tool.setuptools.package-data]
+"sketchup_mcp.interior" = ["*.rb"]

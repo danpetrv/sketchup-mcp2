@@ -1,3 +1,32 @@
+# SketchUp MCP for interiors
+
+**English** · [Русский](docs/interiors.ru.md)
+
+This fork of [zinin/sketchup-mcp2](https://github.com/zinin/sketchup-mcp2) adds
+22 tools for interior design. Find a single placement of a shared component,
+compare two layouts from exactly the same camera, measure a surface gap, or
+add a set of dimensions in one undo step. The standard 20 tools remain available.
+
+**Development preview.** Tested with SketchUp 2027 for macOS and the signed
+0.5.0 extension. Install the [upstream extension](https://github.com/zinin/sketchup-mcp2/releases/tag/v0.5.0),
+start its server and enable Ruby evaluation. Use a trusted checkout and MCP client.
+Ruby evaluation can access the host filesystem and execute code.
+
+```sh
+uv sync --locked
+uv run --locked sketchup-interiors
+```
+
+Set `SKETCHUP_MCP_TOKEN` through your client's secret store. Use the absolute
+path to the checkout's `.venv/bin/sketchup-interiors` as the stdio command.
+The separate `sketchup-mcp2` entry point retains upstream behavior.
+The published PyPI package alone does not include this profile.
+
+See the [tool guide, limitations and upstream workflow](docs/interiors.md).
+The original installation guide below describes the base server.
+
+---
+
 # MCP Server for SketchUp
 
 [![test](https://github.com/zinin/sketchup-mcp2/actions/workflows/test.yml/badge.svg)](https://github.com/zinin/sketchup-mcp2/actions/workflows/test.yml)
